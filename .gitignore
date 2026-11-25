@@ -1,0 +1,50 @@
+# secrets (this tool needs none, but nothing like this may ever be tracked)
+.env
+.env.*
+!.env.example
+*.token
+tokens.json
+token.json
+credentials/
+keys.env
+cookie.txt
+session.txt
+storage_state.json
+profiles/
+.chrome-profile/
+# the member's work and what setup builds or downloads
+node_modules/
+project/public/
+project/out/
+project/media/
+project/dist/
+project/whisper.cpp/
+project/.claude/skills/
+project/.agents/skills/remotion-best-practices/
+caption-styles-catalog/
+*.mp4
+*.mov
+*.webm
+*.wav
+# caches and environments
+.venv/
+venv/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+# os
+.DS_Store
+Thumbs.db
+# updater state and the installed launcher (never part of a release)
+.update-backup/
+.remotion-loaded-files.txt
+bin/
+*.update-tmp
+*.bak*
+# editor and agent rule folders (personal, never part of a release)
+.cursor/
+.vscode/
+.idea/
+AGENTS.md
+GEMINI.md
