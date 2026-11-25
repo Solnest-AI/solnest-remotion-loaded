@@ -215,10 +215,15 @@ def remotion_answers(root: Path = ROOT) -> str:
     except (OSError, subprocess.SubprocessError) as e:
         raise SetupError(f"Remotion did not start ({type(e).__name__})") from e
     out = r.stdout + r.stderr
-    m = re.search(r"remotion\s*=?\s*v?(\d+\.\d+\.\d+)", out) or re.search(r"(\d+\.\d+\.\d+)", out)
-    if r.returncode != 0 or not m:
+    m = re.search(r"On version:\s*v?(\d+\.\d+\.\d+)", out)
+    if r.returncode != 0 or "remotion" not in out:
         raise SetupError("Remotion did not answer:\n" + "\n".join(out.strip().splitlines()[-8:]))
-    return m.group(1)
+    if m:
+        return m.group(1)
+    with contextlib.suppress(OSError, ValueError):       # mixed versions: say the main package's
+        return str(json.loads((project / "node_modules" / "remotion" / "package.json")
+                              .read_text(encoding="utf-8")).get("version"))
+    return "unknown"
 
 
 # ── Extras: other authors' pieces, from their own repos ────────────────
